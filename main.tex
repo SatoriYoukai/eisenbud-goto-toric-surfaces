@@ -1,0 +1,1301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The Eisenbud-Goto inequality for simplicial toric surfaces and partial bounds in arbitrary dimension}}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\reg}{reg}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\ini}{in}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\title{The Eisenbud--Goto inequality for simplicial toric surfaces\\
+and partial bounds in arbitrary dimension}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We prove the Eisenbud--Goto inequality for every projective toric
+surface defined by a lattice configuration whose convex hull
+is a triangle. We allow any singular locus and work over
+an arbitrary field. The proof counts residue classes of subwords in
+three factorizations associated with a nonzero Koszul homology class.
+In arbitrary dimension we prove the same degree bound for the zeroth
+Koszul homology on the vertex variables, and also for the first
+homology when the convex hull is a simplex.
+For any projective toric configuration of degree \(e\) and codimension
+\(c>0\), all total shifts of its coordinate ring and of every monomial
+initial quotient are at most \(2c^2e\). At most \(2e\) coordinates occur
+in affine relations, and this bound is sharp. Finally we give an
+unbounded family of counterexamples to Nitsche's overlap conjecture.
+The general toric Eisenbud--Goto inequality remains open.
+\end{abstract}
+
+\section{The regularity problem}\label{sec:intro}
+
+Take distinct points \(A=\{a_1,\ldots,a_n\}\subset\Z^m\), with \(n\ge1\).
+Choose a basis of the difference lattice \(L=\sum_i\Z(a_i-a_1)\).
+In these coordinates let \(\mathcal D\) have columns \((a_i-a_1,1)\).
+Put \(d=\operatorname{rank} L\), \(c=n-d-1\), and let \(e\) be the
+normalized volume of \(\conv(A)\) relative to \(a_1+L\).
+Thus a simplex on an affine lattice basis has volume one.
+Over any field \(K\) let \(S=K[x_1,\ldots,x_n]\), graded by total
+degree, and let \(I_A\) be the kernel of \(x_i\mapsto s t^{a_i}\)
+in the Laurent polynomial ring in the \(t\)'s with an extra variable \(s\).
+Write \(R_A=S/I_A\), and \(J_\prec=\ini_\prec(I_A)\) for a monomial order
+\(\prec\).
+
+We include zero in \(\N\) and use
+\[
+ \reg R_A=\max\{q-p:\Tor_p^S(R_A,K)_q\ne0\}.
+\]
+Over \(\mathbb C\), the toric case of the Eisenbud--Goto question
+\cite[Conjecture 4.2 and the following discussion]{Stu} asks whether
+\[
+                       \reg R_A\le e-c
+\]
+for every such configuration. The normalized volume in the difference
+lattice gives the projective degree \cite[Theorem 1.4]{Stu}.
+When \(I_A\ne0\), its regularity is one more than that of the quotient.
+We impose no saturation hypothesis.
+
+\paragraph{Surfaces.}
+Our main result, Theorem~\ref{thm:triangles}, gives the inequality in
+every characteristic when \(d=2\) and the convex hull is a triangle.
+Garc\'ia-Marco, Gimenez and Gonz\'alez-S\'anchez established the
+inequality for simplicial toric varieties with one singular point in
+dimension at least three \cite[Theorem~3.9]{surface-GMGS}.
+The first version of their paper \cite[p.~24]{GGMone}
+raised the case of a surface with one singular point. Its revised
+conclusions \cite[p.~24]{surface-GMGS} ask whether their techniques
+can prove the inequality for simplicial toric surfaces in general.
+Here simplicial refers to the shape of the convex hull of the
+parametrizing configuration. We establish the inequality in this
+generality by a different argument, counting classes of subwords.
+In the normal form for the one-singularity case, the triangle has
+vertices \((0,0),(D,0),(0,D)\), and the difference lattice is given
+by \(g\mid x+y\) for a divisor \(g\) of \(D\).
+Gonz\'alez-S\'anchez \cite[Theorem~4.29]{surface-GS-thesis}
+treated the two endpoints \(g=1,D\). Our result includes the
+intermediate cases as well as surfaces with several singular points.
+
+For example, take
+\[
+ A=\{(0,0),(5,0),(0,5),(2,0),(0,2),(1,1)\}.
+\]
+Its difference lattice is \(\Z^2\), and each of the three vertex
+charts is nonnormal. In the chart at the origin the exponent
+\((1,0)\) is missing but its double occurs. In the chart at \((5,0)\)
+the exponent \((-1,0)\) is missing but its triple occurs, and the
+third chart is symmetric. In each case the missing monomial is in the
+fraction field and is integral. The defect persists at the corresponding
+fixed point, since multiplying by a chart polynomial with nonzero
+constant term cannot cancel the missing exponent.
+
+\paragraph{The role of the vertex variables.}
+Let \(T\) be the polynomial ring on variables indexed by vertices of
+the convex hull, acting on \(R_A\) by their monomials.
+To prove the inequality it suffices that
+\[
+ \Tor_i^T(R_A,K)_q\ne0\quad\Longrightarrow\quad q-i\le e-c
+\]
+for all \(i\). Indeed, adjoining one variable to the Koszul complex
+gives the mapping cone of multiplication by that variable.
+The new homology at \((i,q)\) lies in an exact sequence between
+the old homologies at \((i,q)\) and \((i-1,q-1)\).
+Adjoining the remaining variables one by one preserves the bound.
+Theorem~\ref{thm:first} handles \(i=0,1\) for every simplex.
+For a triangle only \(i=2\) remains, because top Koszul homology
+vanishes over the domain. The proof in Section~\ref{sec:triangles}
+uses the fact that two exchanged subwords have just one coordinate
+outside a chosen pair. That argument leaves higher-dimensional
+simplices and general polygons open.
+
+\paragraph{Further bounds.}
+Theorem~\ref{thm:vertex-apery} treats \(i=0\) for every polytope by
+triangulation and a count of clique partitions. Theorems~\ref{thm:main}
+and~\ref{thm:active} give degree and support bounds in arbitrary
+dimension. Section~\ref{sec:nitsche} disproves
+\cite[Conjecture~2.10]{Nit} and explains why the failure of that
+overlap count is consistent with the regularity bound for curves.
+
+\section{First syzygies over the vertex polynomial ring}\label{sec:first}
+
+Suppose that \(\conv(A)\) is a simplex. Let \(T\) denote the
+polynomial ring on its vertex variables. We prove the following
+bound over any field \(K\).
+
+\begin{theorem}\label{thm:first}
+For \(i=0,1\), every nonzero \(\Tor_i^T(R_A,K)_q\) satisfies
+\(q-i\le e-c\).
+\end{theorem}
+
+\subsection{Subwords in the finite quotient}
+
+Use the homogenized vertices as a basis of their linear span.
+In these coordinates the vertices are the unit vectors of
+\(\mathbb Q^D\), where \(D=d+1\). The \(c\) other columns form a
+set \(B\subset[0,1)^D\), and each has coordinate sum one.
+This change of coordinates preserves degrees and additive relations.
+Write
+\[
+ H=\N^D+\sum_{b\in B}\N b,\qquad R_A=K[H],\qquad
+ G=\Z H/\Z^D,\qquad T=K[X^{e_1},\ldots,X^{e_D}].
+\]
+For \(x\in\Z H\) write \([x]\) for its class in \(G\) and
+\(\lvert x\rvert=\sum_j x_j\) for its degree. We write \(x\equiv y\)
+when \([x]=[y]\). The group has order \(e\). Indeed, subtracting
+one fixed homogenized vertex from the others identifies the index
+with the index in \(L\) of the lattice of the \(d\) edge vectors
+from that vertex. This is exactly the normalized volume. The
+letters \(b\in B\) have distinct nonzero classes, so
+\[
+ G_* = G\setminus\bigl(\{0\}\cup\{[b]:b\in B\}\bigr)
+ \quad\text{has cardinality }e-c-1 .
+\]
+
+Let \(\mathcal P=\{x\in H:x-e_j\notin H\text{ for all }j\}\).
+This Ap\'ery set consists of the coordinatewise minimal elements
+in each class. Every nonzero \(x\in\mathcal P\) is a sum of letters
+in \(B\). Call any such factorization a word \(W_x\).
+A subword may use any subset of the positions, and its sum
+also lies in \(\mathcal P\). No nonempty subword has class zero.
+A subword of length at least two cannot have the class of a
+letter \(b\), since its sum would then be \(b\) plus a nonzero
+nonnegative integral vector. In either case one could subtract
+a vertex. Write \(\Sigma(W_x)\) for the set of classes of all
+subwords of length at least two, so \(\Sigma(W_x)\subseteq G_*\).
+The prefix sums of a word have distinct classes, since a repetition
+would give a nonempty subword of class zero. Hence
+\[
+ \lvert\Sigma(W_x)\rvert\ge\lvert x\rvert-1.
+\]
+In particular \(\mathcal P\) is finite.
+
+\begin{lemma}\label{lem:fresh}
+Suppose a word representing an Ap\'ery element is obtained by
+appending a letter \(b\) to a word containing a letter \(a\ne b\).
+If \(P\) is the new sum, then \([P]\) and \([P-a]\) are distinct
+and neither occurs among the subword classes of the old word.
+Consequently an Ap\'ery word \(W\) of length \(N\) using at least two
+distinct letters satisfies \(\lvert\Sigma(W)\rvert\ge2N-3\).
+\end{lemma}
+
+\begin{proof}
+The classes differ by the nonzero class \([a]\).
+A repetition of \([P]\) would give a nonempty subword of
+class zero by taking the complement. Fix the position of
+the removed \(a\). If an old subword of sum \(Q\equiv P-a\)
+omits this position, the difference \(P-a-Q\) is a subword
+sum of class zero that includes the new \(b\). If it uses
+the position, the complementary sum \(P-Q\) is congruent to \(a\).
+This complementary subword contains \(b\), so it can neither
+have length one nor have length at least two.
+For the numerical bound, start with two distinct letters and
+count their sum. Each subsequent step supplies two new classes
+of subwords of length at least two.
+\end{proof}
+
+\subsection{A bound for two factorizations}
+
+Write \(x\vee y\) and \(x\wedge y\) for the coordinatewise maximum
+and minimum. For distinct congruent elements \(x,y\in\mathcal P\)
+consider the condition
+\begin{equation}\label{eq:first-no-bridge}
+ \nexists\,z\in H\ \text{such that }\quad
+ z\equiv x,\quad z\le x\vee y,\quad
+ z_j<(x\vee y)_j\ \text{whenever } x_j\ne y_j.
+\end{equation}
+In particular, any congruent \(z\in H\) lying coordinatewise below
+a strict convex combination of \(x\) and \(y\) would violate
+\eqref{eq:first-no-bridge}.
+
+\begin{lemma}\label{lem:pair-count}
+Suppose \(x,y\in\mathcal P\) are distinct and congruent and satisfy
+\eqref{eq:first-no-bridge}. For any words \(W_x,W_y\) representing
+them, of lengths \(N,M\), respectively,
+\[
+ \bigl|\Sigma(W_x)\cup\Sigma(W_y)\bigr|\ge N+M-3.
+\]
+\end{lemma}
+
+\begin{proof}
+Both words have length at least two, since the zero class and
+each single-letter class have a unique minimal element.
+If both words use multiple letters, apply Lemma~\ref{lem:fresh}
+to the longer word. Otherwise exchange the roles if necessary
+and write \(x=Na\) with \(W_x\) consisting of copies of \(a\).
+There is no restriction on the relative sizes of \(N\) and \(M\)
+in what follows. Put
+\[
+ \mathcal I_N=\{[ja]:1\le j\le N\}.
+\]
+The first word supplies \(N-1\) classes in \(G_*\).
+We will find at least \(M-2\) further classes of subwords of
+\(W_y\) of length at least two outside \(\mathcal I_N\).
+
+First suppose \(W_y\) contains no \(a\).
+
+\smallskip
+\noindent\emph{One repeated letter.}
+If \(y=Mb\) with \(W_y\) consisting of copies of \(b\), suppose
+\(ua\equiv vb\) for \(0<u<N,\ 0<v<M\).
+When \(u/N\ge v/M\), the congruent element
+\[
+ (N-u)a+vb\le (1-u/N)x+(u/N)y
+\]
+violates \eqref{eq:first-no-bridge}. The reverse inequality
+between the ratios gives the same contradiction after exchanging
+the two words. No proper prefix has the common terminal class,
+so \(2b,\ldots,(M-1)b\) give the required classes.
+
+\smallskip
+\noindent\emph{A letter outside the negative multiples.}
+Suppose \(W_y\) is mixed and has a letter \(b\) with
+\(b\not\equiv-pa\) for \(1\le p\le N\). Let \(s\) be its
+multiplicity and choose another letter \(b'\ne b\) in \(W_y\).
+Start with \(b,b'\), then append the other \(s-1\) copies of \(b\).
+Consider the two lists
+\[
+ jb,\qquad jb+b',\qquad 1\le j\le s .
+\]
+All \(2s\) classes are distinct. This holds for the first two,
+and Lemma~\ref{lem:fresh} with \(b'\) removed gives the claim at
+each later step. Consecutive terms in either list cannot both have
+classes in \(\mathcal I_N\). Otherwise \(b\equiv pa\) with
+\(0<|p|\le N-1\). The negative sign is excluded by hypothesis.
+The positive sign is impossible because \(b\ne a\) and no subword
+of \(W_x\) of length at least two has a single-letter class.
+The first term of the first list is outside \(\mathcal I_N\).
+Thus at most \(\lfloor s/2\rfloor\) and \(\lceil s/2\rceil\) terms,
+respectively, have classes in \(\mathcal I_N\). Discarding the
+single letter \(b\) leaves at least \(s-1\) classes as required.
+At each remaining step append a letter other than \(b\) and take
+the new sum and the new sum minus \(b\). Both classes are new by
+Lemma~\ref{lem:fresh}, and at least one lies outside \(\mathcal I_N\)
+since the two differ by \(b\). This gives at least
+\(s-1+(M-s-1)=M-2\) classes.
+
+\smallskip
+\noindent\emph{All letters are negative multiples.}
+Write the letters of \(W_y\) as \(b_i\equiv-p_i a\) with
+\(1\le p_i\le N\), and let \(r\) be the order of \([a]\).
+The absence of a nonempty zero-sum subword of \(W_x\) gives
+\(N<r\). Congruence of \(x,y\) gives
+\[
+ N+\sum_{i=1}^M p_i=tr,\qquad t\in\Z_{\ge1}.
+\]
+If \(t=1\), the sum of the \(p_i\) on every nonempty proper
+subword is strictly between \(0\) and \(r-N\).
+Hence the prefixes of lengths \(2,\ldots,M-1\) suffice.
+
+Suppose \(t\ge2\). Order the \(p_i\) nonincreasingly. Since
+\(b_i\in[0,1)^D\), the integral vectors
+\[
+ h_i=p_i a+b_i=\lceil p_i a\rceil
+\]
+are also coordinatewise nonincreasing. Put
+\(J=\{t,2t,\ldots,\lfloor M/t\rfloor t\}\) and
+\(P=\sum_{i\in J}p_i\). Each selected vector is bounded by
+the average of the block of \(t\) vectors ending at it, so
+\[
+ \sum_{i\in J}h_i\le\frac1t\sum_{i=1}^M h_i
+   =ra+\frac{y-x}{t}.
+\]
+On the other hand, the first \(t-1\) terms of the scalar list
+are at most \(N\) each. Group the rest into blocks of at most
+\(t\) terms starting at the indices in \(J\). This gives
+\[
+ tr-N=\sum_i p_i\le(t-1)N+tP,\qquad P\ge r-N.
+\]
+It follows that
+\[
+ z=(P+N-r)a+\sum_{i\in J}b_i
+   =(N-r)a+\sum_{i\in J}h_i
+   \le(1-1/t)x+(1/t)y.
+\]
+The first expression gives \(z\in H\), and the second shows
+\(z\equiv x\) as \(ra\) is integral. This contradicts
+\eqref{eq:first-no-bridge}, completing the case of disjoint alphabets.
+
+\smallskip
+\noindent\emph{Restoring common letters.}
+Suppose now \(W_y\) contains \(m>0\) copies of \(a\). Delete these
+and the same number from \(W_x\), obtaining \(x'=(N-m)a\)
+and \(y'=y-ma\). Indeed \(m<N\), since otherwise \(y\) would
+dominate \(x\). These two distinct congruent Ap\'ery elements still
+satisfy \eqref{eq:first-no-bridge}, since adding \(ma\) to a witness
+would give one for the original pair. Both shorter words have length
+at least two. The result for disjoint alphabets gives at least
+\(M-m-2\) subword classes of \(W_{y'}\) of length at least two
+outside \(\mathcal I_{N-m}\). All of these also lie outside
+\(\mathcal I_N\). In fact if such a sum \(Q\) were congruent
+to \(ja\) for \(N-m<j\le N\), then
+\(y'-Q+(j-N+m)a\) would be a nonempty subword sum of \(W_y\)
+of class zero.
+
+Fix a letter \(b\) in \(W_{y'}\). On restoring the \(t\)-th
+copy of \(a\), \(1\le t\le m\), the sum \(y'+ta-b\) gives
+a new class by Lemma~\ref{lem:fresh}. Its length is at least two.
+If it were congruent to \(ja\) for \(1\le j\le N\), then
+\[
+ b\equiv (N-m+t-j)a.
+\]
+The coefficient lies between \(-m\) and \(N\).
+A positive coefficient is impossible by the single-letter
+exclusion and \(b\ne a\). A nonpositive coefficient would give
+a nonempty zero-sum subword of \(W_y\) consisting of \(b\)
+and at most \(m\) copies of \(a\). Thus all \(m\) new classes
+lie outside \(\mathcal I_N\), as desired.
+\end{proof}
+
+\subsection{The first syzygy graph}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first}]
+Decompose \(R_A\) as a direct sum of \(T\)-modules by classes
+in \(G\). Fix a class and let \(P\) be its set of Ap\'ery elements.
+The free module \(\bigoplus_{x\in P}T f_x\), with \(f_x\) of
+vector degree \(x\), maps minimally onto this summand by
+\(f_x\mapsto X^x\). Indeed one can subtract available vertices
+until reaching \(P\), and its elements are pairwise incomparable.
+The prefix bound gives \(\lvert x\rvert-1\le e-c-1\) for every
+nonzero \(x\in P\). This gives the assertion for \(i=0\).
+
+Let \(L'\) be the kernel of this minimal presentation map and
+\(\mathfrak m\) the homogeneous maximal ideal of \(T\).
+The first Tor of this summand is \(L'/\mathfrak m L'\).
+Fix a vector degree \(w\) in the class and put
+\(P_w=\{x\in P:x\le w\}\).
+In degree \(w\) the free module has basis \(X^{w-x}f_x\)
+for \(x\in P_w\). All these vectors map to \(X^w\), so their
+pairwise differences span the kernel in that degree.
+The subspace \((\mathfrak m L')_w\) is spanned by the differences
+for pairs \(x,y\) satisfying \(x_j,y_j<w_j\) for some \(j\),
+as is seen by multiplying the kernel in degree \(w-e_j\) by
+\(X^{e_j}\).
+
+Join these pairs by edges on \(P_w\). If the first Tor in degree
+\(w\) is nonzero, two vertices \(x,y\) must lie in different
+components. Then \(w=x\vee y\), since otherwise they are adjacent.
+If a witness \(z\) as in \eqref{eq:first-no-bridge} existed,
+there would be \(p\in P_w\) with \(p\le z\). Incomparability gives
+coordinates with \(x_j<y_j\) and \(y_k<x_k\), so \(p\) would connect
+\(x\) and \(y\) using these coordinates. Hence
+Lemma~\ref{lem:pair-count} applies.
+The nonnegative vector \(x\wedge y\) has integral degree and
+represents a nonzero class, so \(\lvert x\wedge y\rvert\ge1\).
+Consequently
+\[
+ |w|-2\le |x|+|y|-3
+      \le \lvert G_*\rvert=e-c-1.
+\]
+This proves \(|w|-1\le e-c\), as claimed.
+\end{proof}
+
+\section{The Eisenbud--Goto bound for simplicial toric surfaces}
+\label{sec:triangles}
+
+\begin{theorem}\label{thm:triangles}
+If \(d=2\) and \(\conv(A)\) is a triangle, then
+\[
+                         \reg R_A\le e-c .
+\]
+There is no restriction on the singular locus.
+\end{theorem}
+
+\begin{proof}
+Continue with the barycentric coordinates of Section~\ref{sec:first}.
+There are three vertex variables. Their top Koszul homology vanishes
+because \(R_A\) is a domain, and Theorem~\ref{thm:first} deals with
+homological degrees zero and one. By the mapping cone argument in
+Section~\ref{sec:intro}, it remains to bound the second homology on
+the vertex variables.
+
+The multidegrees in this short resolution and their relation to
+regularity are described in \cite[Theorems~2.4 and~2.9]{Short}.
+In particular, the second homology corresponds to the exceptional
+set denoted there by \(E_S^{3,3}\). We recall the criterion directly
+and then bound the degrees of all its elements.
+
+For a vector degree \(h\), the Koszul complex in that degree is the
+augmented simplicial chain complex of
+\[
+ \Delta_h=\{F\subseteq\{1,2,3\}: h-\textstyle\sum_{i\in F}e_i\in H\},
+\]
+with a face of cardinality \(p\) in homological degree \(p\).
+Indeed, its coefficient monomial is uniquely prescribed by the face,
+and deletion has the usual incidence sign. Nonzero second homology
+therefore requires all three edges but no triangle. In particular
+\(h-(1,1,1)\notin H\). Equivalently, there is no \(z\in H\) congruent
+to \(h\) with \(z_j<h_j\) for each \(j\). Here and below strict
+inequalities in a common residue class save at least one.
+
+For each \(i\), take an Ap\'ery element \(X_i\) below
+\(h-\sum_{j\ne i}e_j\) in the same class, by subtracting vertices
+as long as possible. Write \(x_{ij}=(X_i)_j\). The absence of a triangle
+forces
+\[
+                x_{ii}=h_i,\qquad x_{ij}\le h_j-1\quad(i\ne j).
+\]
+In particular the three elements are distinct. Write
+\(h_j=u_j+f_j\) with \(u_j\in\N\), \(0\le f_j<1\), and set
+\(F_0=\sum_j f_j\). All the \(X_i\) have these same fractional
+parts, and \(F_0\ge1\), since the zero class has just one minimal
+element. The same uniqueness holds for a letter class.
+Choose words \(W_i\) for the \(X_i\), of lengths \(N_i\ge2\), and put
+\(q=\sum_j h_j\). We will count at least \(q-3\) different classes
+of subwords of length at least two. All lie in \(G_*\), so this yields
+\(q-3\le e-c-1\), as desired.
+
+For each pair \(X_i,X_j\), the hypothesis of Lemma~\ref{lem:pair-count}
+holds. A congruent element below their maximum and strictly below
+it in coordinates where they differ would be strictly below \(h\)
+in coordinates \(i,j\), and already strictly below it in the remaining
+coordinate. Thus the two words account for at least \(N_i+N_j-3\)
+classes. We may henceforth assume
+\[
+              N_i+N_j<q\qquad (i\ne j).
+\]
+For distinct \(i,j,k\) this implies
+\begin{equation}\label{eq:cross}
+              x_{ik}+x_{jk}<h_k,
+\end{equation}
+by expanding \(N_i+N_j\) and discarding \(x_{ij}+x_{ji}\).
+
+\paragraph{Separating subwords.}
+Take a subword of \(W_i\) with sum \(P\) and one of \(W_j\) with sum
+\(Q\). If \(P\equiv Q\), the two vectors
+\[
+                 X_i-P+Q,\qquad X_j-Q+P
+\]
+belong to \(H\) and are congruent to \(h\). Both are strictly below
+\(h_k\) in coordinate \(k\) by \eqref{eq:cross}.
+Consequently a collision is impossible if
+\begin{equation}\label{eq:middle}
+                x_{ji}<P_i<h_i-x_{ji}.
+\end{equation}
+Indeed, since \(0\le Q_i\le x_{ji}\), both vectors would then be
+strictly below \(h_i\) in coordinate \(i\). They cannot both reach
+\(h_j\) in coordinate \(j\), since their sum there is
+\(x_{ij}+h_j<2h_j\). One would be strictly below \(h\) throughout.
+
+For each integer \(t\) from \(\lfloor x_{ji}\rfloor+1\) through
+\(h_i-x_{ji}-1\), take the first prefix of \(W_i\) whose \(i\)-th
+coordinate exceeds \(t\). This coordinate lies strictly between \(t\)
+and \(t+1\), because each letter has coordinates less than one.
+These are distinct proper prefixes of length at least two, with
+pairwise distinct classes. By \eqref{eq:middle} none occurs as a
+subword class of \(W_j\). The number obtained is at least
+\[
+                  h_i-x_{ji}-\lfloor x_{ji}\rfloor-1,
+\]
+where a nonpositive lower bound is allowed.
+
+\paragraph{A mixed word away from a strict minimum.}
+Suppose \(W_i\) contains two different letters and \(u_i\ge u_k\)
+for another index \(k\). Write \(j\) for the third index.
+The mixed word gives at least \(2N_i-3\) classes by
+Lemma~\ref{lem:fresh} and its counting argument.
+The preceding prefix count, now applied to \(W_j\) against \(W_i\),
+raises the lower bound to
+\[
+  2N_i-3+h_j-x_{ij}-\lfloor x_{ij}\rfloor-1.
+\]
+Subtracting \(q-3\) gives
+\[
+ h_i-h_k+2x_{ik}+f_j-1
+   =u_i-u_k+2\lfloor x_{ik}\rfloor+F_0-1\ge0.
+\]
+This covers in particular every case with at least two mixed words.
+
+\paragraph{Pure powers.}
+If \(W_j,W_k\) are powers of single letters, their nonempty proper
+prefix classes are disjoint. In fact, a collision gives
+\(sX_j\equiv tX_k\) for some \(0<s,t<1\), with both multiples
+represented by the corresponding prefixes. After interchanging
+indices assume \(s\ge t\). The word of sum
+\((1-s)X_j+tX_k\) is congruent to \(h\), and bounded above by
+\((1-s)X_j+sX_k\), which is strictly below \(h\) in every coordinate.
+This is impossible. Nor can a proper prefix meet the common endpoint
+class. Thus two pure powers give \(N_j+N_k-3\) classes of length at
+least two, and three pure powers give \(\sum_i N_i-5\). The latter
+suffices since \(\sum_i N_i\ge q+2F_0\).
+
+\paragraph{One remaining mixed word.}
+Let \(W_i\) be mixed and \(W_j,W_k\) pure. Put
+\(B_j=x_{ji}\), \(B_k=x_{ki}\), ordering the pure words so that
+\(B_j\ge B_k\). Order the letters \(a\) of \(W_i\) by decreasing value of
+\[
+                         L(a)=h_j a_i-B_j a_j.
+\]
+Since \(L(X_i)=h_j h_i-B_j x_{ij}>0\), every nonempty prefix sum
+\(P\) satisfies \(L(P)>0\). Indeed, the average of \(L\) on the
+prefix is at least its average on the whole word.
+
+We claim that a proper prefix of length at least two with
+\begin{equation}\label{eq:asymmetric}
+                    B_k<P_i<h_i-B_j
+\end{equation}
+misses both pure words. It misses \(W_k\) by \eqref{eq:middle}.
+If it meets \(W_j\), its class must equal that of \(Q=t X_j\)
+with \(0<t<1\), since it has neither the zero class nor the
+common terminal class. The two exchanged words above remain strictly below
+\(h_k\) in coordinate \(k\). The second has \(i\)-th coordinate
+\((1-t)B_j+P_i<h_i\), so it must reach \(h_j\) in coordinate \(j\).
+This forces \(P_j\ge t h_j\). The ordering then gives
+\(h_j P_i>B_j P_j\ge t B_j h_j\), hence \(P_i>tB_j\).
+The first exchanged word is now strictly below \(h_i\) as well.
+As before the two words cannot both reach \(h_j\), a contradiction.
+
+Taking first crossings of each integer from
+\(\lfloor B_k\rfloor+1\) through \(h_i-B_j-1\) supplies at least
+\(h_i-B_j-\lfloor B_k\rfloor-1\) new classes by
+\eqref{eq:asymmetric}. Added to \(N_j+N_k-3\), this exceeds or equals
+\(q-3\), since the difference is
+\[
+                         f_i+x_{jk}+x_{kj}-1\ge F_0-1\ge0.
+\]
+The count is complete.
+\end{proof}
+
+\section{The vertex Ap\'ery degree bound}\label{sec:vertex}
+
+Let \(A=\{a_1,\ldots,a_n\}\) be a nonempty finite lattice configuration,
+\(P=\conv(A)\), and \(V=\operatorname{vert}(P)\). Write \(d=\dim P\) and
+\(c=n-d-1\). The volume \(e\) is normalized in the affine lattice
+\(a_1+L\), where \(L=\sum_{a\in A}\Z(a-a_1)\). Translate by \(-a_1\)
+and choose an integral basis for \(L\) to identify \(A\) with a subset
+of \(\Z^d\). Put \(D(a)=(a,1)\) and let \(H\) be the additive monoid
+generated by \(D(A)\). The degree of \(h\in H\) is its last coordinate,
+and \(R_A=K[H]\) with this grading. Define the vertex Ap\'ery set by
+\[
+  \operatorname{Ap}_V(H)
+  =\{h\in H : h-D(a)\notin H\ \text{for every }a\in V\}.
+\]
+
+Let \(Q_V=(x_a:a\in V)R_A\) be the ideal of the vertex monomials
+and let \(\mathfrak m=(R_A)_+\). Each \(a\in A\) is a rational convex
+combination of vertices, so a positive power of its monomial belongs
+to \(Q_V\). Thus \(R_A/Q_V\) is finite dimensional, with basis the
+monomials indexed by \(\operatorname{Ap}_V(H)\). Its last nonzero degree is
+\[
+  r_V=\max_{h\in\operatorname{Ap}_V(H)}\deg h.
+\]
+For the sumsets \(qA=\{a_{i_1}+\cdots+a_{i_q}:a_{i_j}\in A\}\), with
+\(0A=\{0\}\), vanishing of the quotient in degree \(q\ge 1\) means
+\(qA=V+(q-1)A\). This equality persists in larger degrees by adding
+\(A\). The ideals \(Q_V\mathfrak m^r\) and \(\mathfrak m^{r+1}\)
+are both generated in degree \(r+1\), so \(r_V\) is the reduction number
+with respect to the fixed reduction \(Q_V\).
+
+For a simplex \(P\), the bound \(r_V\le e-c\) is due to Hoa and
+St\"uckrad~\cite[Theorem~1.1]{HoaStueckrad2003}. See
+Hellus, Hoa, and St\"uckrad~\cite[pp.~69--70]{HellusHoaStueckrad2009}
+for the natural vertex reduction and Nitsche~\cite[Remark~2.6]{Nit}
+for the Ap\'ery formulation and a proof by counting congruence classes.
+Related notions of \(B\)-minimality and finite quotient counts occur
+in Granville, Shakan, and Walker~\cite[\S\S\,3--4 and 7]{GranvilleShakanWalker2021}.
+For general \(P\), Granville, Smith, and Walker triangulate using
+vertices of \(P\) and find congruent prefixes in their proof of a
+monoid decomposition~\cite[Lemma~3.7]{GranvilleSmithWalker2024}.
+Including the empty prefix in that argument gives \(r_V\le e-1\):
+for a word of length \(e\), some simplex receives at least as many
+letters as its lattice index. Two of its prefixes have the same class,
+and their difference is a nonempty subword with nonnegative integral
+simplex coordinates. This gives a vertex expression of the same length.
+The proof below counts the classes of the configuration points and uses
+a graph on the simplices whose class counts are saturated.
+
+\begin{theorem}\label{thm:vertex-apery}
+For every \(h\in\operatorname{Ap}_V(H)\) one has \(\deg h\le e-c\).
+Equivalently, \(r_V\le e-c\).
+\end{theorem}
+
+\begin{proof}
+Fix \(h\in\operatorname{Ap}_V(H)\) and write it as a word \(W\) of
+\(p=\deg h\) letters from \(D(A)\). A subword uses a subset of the
+positions of \(W\), and we also use the word to denote the sum of its
+letters. Every nonempty subword belongs to \(\operatorname{Ap}_V(H)\):
+an expression containing a vertex for the subword would give one for
+\(h\) upon reinserting the other letters. In particular, the letters of
+\(W\) are all lifts of nonvertices.
+
+\paragraph{Triangulation and congruence classes.}
+Choose a triangulation of \(P\) using only \(V\), for example by a
+generic height lifting. Let \(\mathcal T\) be its set of full-dimensional
+simplices, \(t=|\mathcal T|\), and \(v=|V|\).
+The graph joining two full-dimensional simplices across a common facet
+is connected. A segment between generic interior points of two simplices
+crosses facets and avoids faces of codimension at least two. Ordering the
+simplices along a rooted spanning tree in this graph, the first simplex
+accounts for \(d+1\) vertices and each subsequent simplex introduces at
+most one. For \(d=0\) there is just one simplex. In all cases,
+\begin{equation}\label{eq:vertex-triangulation}
+  t-1\ge v-d-1 .
+\end{equation}
+
+For \(\sigma\in\mathcal T\), let \(C_\sigma\) be the cone generated by
+the lifts of its vertices and let \(L_\sigma\) be the lattice spanned over
+\(\Z\) by those lifts. The lifts form a real basis. Its coefficients
+are called the simplex coordinates, whose sum is the last coordinate.
+A vector belongs to \(L_\sigma\) exactly when its simplex coordinates
+are integral. The lifts of \(A\) generate \(\Z^{d+1}\), since \(D(0)\)
+and the differences \(D(a)-D(0)\) do. Thus the order \(\delta_\sigma\)
+of \(G_\sigma=\Z^{d+1}/L_\sigma\) is the normalized volume of
+\(\sigma\), by the determinant formula, and
+\(\sum_{\sigma\in\mathcal T}\delta_\sigma=e\).
+
+Assign each point of \(A\setminus V\) to one full-dimensional simplex
+that contains it. Let \(m_\sigma\) count the points assigned to
+\(\sigma\), and let \(W_\sigma\) consist of the letters of \(W\)
+corresponding to them. Write \(\ell_\sigma=|W_\sigma|\).
+Each lift of a point assigned to \(\sigma\) has simplex coordinates in
+\([0,1)\) summing to one. The \(m_\sigma\) lifts therefore represent
+distinct nonzero classes of \(G_\sigma\). Reserve these classes and the
+zero class.
+
+A subword of degree at least two whose sum lies in \(C_\sigma\)
+has an unreserved class. In the zero class its coordinates would be
+nonnegative integers and give a vertex expression. In the class of an
+assigned point, subtracting that point's lift would give integral
+coordinates strictly greater than \(-1\), hence nonnegative. Their sum
+would be positive, again giving an expression containing a vertex.
+More generally, the sum of any nonempty subword whose simplex
+coordinates are all strictly greater than \(-1\) lies outside
+\(L_\sigma\), by the same integrality argument.
+
+For any ordering of \(W_\sigma\), its prefixes of lengths
+\(2,\ldots,\ell_\sigma\) have distinct unreserved classes. Indeed,
+the difference of nested prefixes is a nonempty subword in \(C_\sigma\)
+and lies outside \(L_\sigma\). With the reserved classes this gives
+\[
+  \mu_\sigma:=\delta_\sigma-m_\sigma-\ell_\sigma\ge 0 .
+\]
+If \(\ell_\sigma=0\), the reserved classes alone give \(\mu_\sigma\ge 1\).
+Call \(\sigma\) saturated if \(\mu_\sigma=0\), and write \(s\) for the
+number of saturated simplices. For each saturated simplex \(W_\sigma\)
+is nonempty and the indicated prefixes exhaust the unreserved classes
+in every ordering.
+
+\paragraph{Counting across simplices.}
+Choose one representative letter from each saturated simplex's word.
+For any \(\tau\in\mathcal T\), let \(G(\tau)\) be the graph on the \(s\)
+representative letters with an edge \(xy\) if \(x+y\in C_\tau\).
+These graphs cover all edges of the complete graph because the
+midpoint of the two underlying configuration points lies in a simplex
+of \(\mathcal T\).
+
+If \(\sigma\) is saturated, \(G(\sigma)\) is edgeless. First let \(x\)
+be its own representative, and suppose \(x+y\in C_\sigma\) for another
+representative \(y\). Order \(W_\sigma\) with \(x\) last. The subword
+\(y+W_\sigma\) is in \(C_\sigma\) and has degree at least two. Its class
+must equal that of a prefix of length at least two. If the prefix is
+proper, the remaining suffix contains \(x\). Adding \(y\) to that suffix
+gives a nonempty subword in \(C_\sigma\cap L_\sigma\), a contradiction.
+If the prefix is the full word, \(y\in L_\sigma\).
+Since \(x+y\in C_\sigma\) and every simplex coordinate of \(x\) is less
+than one, every simplex coordinate of \(y\) is greater than \(-1\),
+again a contradiction. Now suppose \(x,y\) are both other
+representatives and \(x+y\in C_\sigma\). Adding to \(x+y\) each prefix
+of \(W_\sigma\), including the empty prefix, gives \(\ell_\sigma+1\)
+distinct unreserved classes. Distinctness follows by taking differences
+of nested prefixes as above. A saturated simplex has only
+\(\ell_\sigma-1\) unreserved classes.
+
+Fix an unsaturated simplex \(\tau\) and any partition of \(G(\tau)\)
+into cliques \(K\), allowing singletons. We claim
+\begin{equation}\label{eq:vertex-clique-classes}
+  \mu_\tau\ge 1+\sum_K(|K|-1).
+\end{equation}
+In a clique, the sum of any \(k\ge 2\) letters is in \(C_\tau\),
+since it is \(1/(k-1)\) times the sum of their pairwise sums.
+If a clique contains at least three letters, each letter has all
+simplex coordinates strictly greater than \(-1\). Otherwise, for a
+letter \(x\) with a coordinate at most \(-1\), choose two other letters
+\(y,z\) from the clique. The same coordinate of each of \(y,z\) is at
+least one because \(x+y,x+z\in C_\tau\). The degree-two vector \(y+z\)
+lies in \(C_\tau\) and has this coordinate at least two, so it is twice
+the corresponding vertex lift. This contradicts the subword property.
+
+Discard the singleton cliques. If no clique remains,
+\eqref{eq:vertex-clique-classes} is just \(\mu_\tau\ge 1\).
+Otherwise order the cliques and the letters in each clique arbitrarily.
+Traverse the cliques in order, adding the first two letters of each
+clique in one step, then its remaining letters one at a time. Afterward
+append \(W_\tau\) one letter at a time. The clique letters are drawn from
+saturated simplices, so none is a position of \(W_\tau\).
+Each cumulative sum is in \(C_\tau\) and has degree at least two.
+The difference between a later and an earlier cumulative sum is a
+nonempty subword. If both sums end in the same clique this difference
+is a segment of that clique. Otherwise it can contain a tail of the
+earlier clique, complete cliques, and an initial segment of the later
+clique or a segment of \(W_\tau\). All clique portions of length at
+least two, and all portions of \(W_\tau\), lie in \(C_\tau\).
+At most one clique portion can be a single letter, since the first
+step of every clique uses two letters. Such a single letter comes
+from a clique of size at least three, so its simplex coordinates are
+strictly greater than \(-1\). Therefore the difference has all simplex
+coordinates strictly greater than \(-1\) and lies outside \(L_\tau\).
+The \(\ell_\tau+\sum_K(|K|-1)\) cumulative sums have distinct
+unreserved classes. Adding the \(m_\tau+1\) reserved classes proves
+\eqref{eq:vertex-clique-classes}.
+
+\paragraph{Combining the graph bounds.}
+Suppose a family of graphs \(G_j\) on \(s\ge 1\) vertices covers the
+complete graph, and let \(\rho_j\) be the maximum of \(\sum_K(|K|-1)\)
+over clique partitions of \(G_j\). Then
+\begin{equation}\label{eq:vertex-graph-cover}
+  \sum_j\rho_j\ge s-1 .
+\end{equation}
+We prove this by induction, starting with \(s=1\). Deleting a vertex
+cannot increase any \(\rho_j\), since a partition of the remaining
+vertices can be extended by a singleton. If some deletion decreases
+one of the values, apply induction on the remaining vertices and add
+back the decrease of at least one. Otherwise deletion of any vertex
+leaves every \(\rho_j\) unchanged. Fix a vertex \(u\) and an optimal
+clique partition of \(G_j-u\). Its \(s-1-\rho_j\) cliques each contain
+a nonneighbor of \(u\), since inserting \(u\) in an existing clique
+would give a partition of \(G_j\) with fewer than \(s-\rho_j\) cliques.
+Hence \(\deg_{G_j}u\le \rho_j\). Summing the degrees over the covering
+graphs gives \eqref{eq:vertex-graph-cover}.
+
+If \(s\ge 1\), the graphs for the unsaturated simplices already cover
+the complete graph, because the other graphs are edgeless. Combining
+\eqref{eq:vertex-clique-classes} and \eqref{eq:vertex-graph-cover} gives
+\[
+  e-(n-v)-p
+  =\sum_{\sigma\in\mathcal T}\mu_\sigma
+  \ge (t-s)+(s-1)=t-1 .
+\]
+When \(s=0\), every \(\mu_\sigma\) is at least one, so the same lower
+bound holds. Using \eqref{eq:vertex-triangulation}, we conclude
+\[
+  p\le e-(n-v)-(t-1)\le e-(n-v)-(v-d-1)=e-c .
+\]
+\end{proof}
+
+\begin{remark}
+The bound is attained for nonsimplicial configurations. For an integer
+\(b\ge 2\), take
+\[
+  A=\{(0,0),(b,0),(0,1),(1,1),(1,0)\}.
+\]
+The difference lattice is \(\Z^2\), the four vertices form a trapezoid
+of normalized area \(e=b+1\), and \(c=2\). The vector
+\((b-1,0,b-1)\) is the sum of \(b-1\) copies of \(D(1,0)\).
+Any expression has \(b-1\) letters. Its second coordinate rules out
+\((0,1),(1,1)\), and its first coordinate rules out \((b,0)\).
+Achieving first coordinate \(b-1\) with \(b-1\) remaining letters
+forces every letter to be \(D(1,0)\). Thus the vector belongs to
+\(\operatorname{Ap}_V(H)\) and has degree \(e-c\).
+\end{remark}
+
+The quotient \(R_A/Q_V\) is the zeroth Koszul homology for the
+vertex monomials. It also records the degrees of minimal homogeneous
+generators of \(R_A\) over the polynomial ring
+\(K[x_a:a\in V]\) acting by those monomials, since any graded
+basis of the quotient lifts to such a generating set. Theorem
+\ref{thm:vertex-apery} gives this zeroth bound. Bounds in positive
+homological degrees are still needed for the regularity problem.
+
+\section{Bounds in arbitrary dimension}
+We return to the matrix \(\mathcal D\) from Section~\ref{sec:intro}.
+The case \(c=0\) gives a polynomial ring, so assume \(c>0\).
+
+\begin{theorem}\label{thm:main}
+There is a single \(M\in\N^n\) with \(\sum_i M_i\le 2c^2e\) such that
+for every \(\prec\) and \(p\), the implication
+\[
+ \Tor^S_p(S/J_\prec,K)_b\ne0\quad\Longrightarrow\quad
+ 0\le b\le M
+\]
+holds in the fine grading, coordinate by coordinate.
+In the grading by \(\mathcal D\), any degree of nonzero \(\Tor^S_p(R_A,K)\)
+equals \(\mathcal D b\) for some such \(b\).
+In particular all total shifts of both quotients are at most \(2c^2e\), and
+\[
+ \reg R_A\le\reg(S/J_\prec)\le 2c^2e-1\le 2e(e-1)^2-1.
+\]
+\end{theorem}
+
+Call a coordinate active if some real affine relation on \(A\) has a
+nonzero entry there. This agrees with the definition using integral
+relations, by rational row reduction. The inactive coordinates are
+the apices of iterated pyramids and give free polynomial variables.
+
+\begin{theorem}\label{thm:active}
+The number \(m(A)\) of active coordinates is at most \(2e\).
+Equality is attained at every integer \(e\ge2\).
+\end{theorem}
+
+Sturmfels \cite[Theorem 4.5 and Lemma 4.6]{Stu} bounds the
+regularity of the ideal by \(nce\), using the degree bound \(ce\)
+for primitive binomials. Caviglia and Hilmer
+\cite[Theorem 3.6]{CH} give the bound \(e^e(e-1)\) for the ideal over
+an algebraically closed field. Already the classical estimates give
+a polynomial bound after eliminating free variables. Indeed \(c\)
+independent circuits of degrees at most \(e\) involve at most \(2ce\)
+coordinates and span the relation space. Deleting all other coordinates
+preserves codimension and regularity, as well as volume since each deleted
+apex has lattice height one in the current difference lattice.
+This yields \(2c^2e^2\) for the ideal from the estimate \(nce\).
+Theorem~\ref{thm:main} uses the dimension of the relation space directly
+and controls the least common multiple over all orders.
+
+
+\subsection{A common bound on exponents}
+
+\begin{lemma}\label{lem:box}
+Let \(\mathcal V\subset\R^n\) be finite and of linear rank \(r\), with
+\(\|v\|_1\le 2D_0\) for each member. There are \(r\) members \(p_1,\dots,p_r\)
+such that
+\[
+ |v_j|\le B_j:=\sum_{i=1}^r |(p_i)_j|,\qquad
+ \sum_j B_j\le 2rD_0.
+\]
+\end{lemma}
+\begin{proof}
+For \(r=0\) take the empty sum. Otherwise fix coordinates in the span
+and maximize the absolute determinant of an \(r\)-tuple of members.
+The determinant is nonzero. Replacing any column by \(v\) does not
+increase its absolute value. Cramer's rule bounds each coefficient of
+\(v\) in this basis by one in absolute value. The triangle inequality
+gives the first assertion, and summing the basis norms gives the second.
+\end{proof}
+
+Write \(V=\ker_{\R}\mathcal D\). A circuit is a nonzero vector in \(V\) of
+inclusion-minimal support, scaled to integral relatively prime entries.
+An integral \(g\in V\setminus\{0\}\) is primitive if it is not the sum
+of two nonzero integral vectors of \(V\) conforming to its signs.
+Conformity means that zeros must stay zero and other entries may
+keep their sign or become zero. Homogeneity gives
+\(\|g\|_1=2\sum_j g_j^+\).
+
+\begin{lemma}\label{lem:classical}
+Every circuit has \(\ell_1\)-norm at most \(2e\).
+Each primitive relation is a sum of at most \(c\) positive real
+multiples of circuits conforming to its signs, with each coefficient
+at most one.
+\end{lemma}
+\begin{proof}
+We give the details of the estimates in
+\cite[formulas (4.4)--(4.5)]{Stu}.
+On a circuit support the relation space is a line, since two independent
+relations would permit canceling a nonzero coordinate. Extend its
+columns by rank-increasing additions to a set of \(d+2\) columns of
+rank \(d+1\). Their signed cofactor vector is a nonzero integral
+multiple of the circuit (extended by zeros). For each positive circuit
+entry \(g_j\), omitting column \(j\) gives a simplex of normalized
+volume at least \(g_j\). These simplices have pairwise disjoint
+interiors. Two interior representations of the same point, extended
+by zeros, would differ with opposite signs at the two omitted indices,
+although that difference must be a multiple of the circuit. Summing
+volumes proves the first assertion.
+
+For the second, start with a nonzero relation and find among the
+nonzero real relations conforming to its signs one of minimal support.
+It lies on a circuit line. Otherwise one can move along an independent
+relation on that support until the first coordinate vanishes, retaining
+all sign constraints and a nonzero vector. Subtract the largest positive
+multiple of the resulting conforming circuit allowed by the signs.
+The remaining support has a relation space of strictly smaller dimension,
+since a coordinate nonzero on the preceding relation space is now
+forced to vanish. Iterating uses at most \(c\) circuits.
+If a coefficient exceeds one for a primitive input, subtracting just
+one copy of that circuit leaves a nonzero integral conforming relation,
+a contradiction.
+\end{proof}
+
+The circuit family is finite, by uniqueness up to sign on each minimal
+support. Apply Lemma~\ref{lem:box} to this family with \(D_0=e\) and
+\(r\le c\). Lemma~\ref{lem:classical} now gives a common integral bound
+for every primitive relation \(g\),
+\[
+ |g_j|\le M_j:=c B_j,\qquad \sum_j M_j\le2c^2e.
+\]
+Equivalently, one can apply Lemma~\ref{lem:box} directly to the finite
+family of primitive relations using \(D_0=ce\). This gives the refined
+bound \(2cG\) when the largest primitive degree \(G\) is known.
+
+\subsection{From exponents to shifts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each \(\mathcal D\)-fiber of monomials is finite by its last coordinate.
+Its smallest monomial is the unique standard one. Indeed any other
+monomial differs from it by a binomial in the kernel, and coefficients
+in each fiber sum to zero for every polynomial in the kernel.
+
+Let \(x^u\) be a minimal generator of \(J_\prec\), and \(x^v\) the
+smallest monomial in its fiber. They are coprime, since a common
+factor could be canceled, contradicting minimality. The vector
+\(u-v\) is primitive. Otherwise a conforming decomposition factors
+the two monomials into two pairs of positive equal degrees within
+each pair. In at least one pair the first monomial is larger than
+the second, giving a proper divisor of \(x^u\) in \(J_\prec\).
+Consequently \(u_j\le M_j\) for every \(j\).
+
+In fine degree \(b\in\N^n\) the Koszul complex on the variables for
+\(S/J_\prec\) has one basis vector for each
+\(F\subseteq\operatorname{supp} b\) with
+\(x^{b-\mathbf 1_F}\notin J_\prec\), in homological degree \(|F|\).
+If \(b_j>M_j\), toggling \(j\) preserves this test since it preserves
+divisibility by every minimal generator. Exterior multiplication by
+the \(j\)-th basis vector, with the coefficient monomial adjusted to
+keep degree \(b\), contracts the complex. This proves the assertion
+in the fine grading.
+
+In a fixed \(\mathcal D\)-degree, use standard monomials also as a basis for the
+coefficients of the Koszul complex of \(R_A\). Filter the basis vectors
+\(x^u\otimes e_F\) by the order on \(x^{u+\mathbf 1_F}\).
+A differential term stays at the same level if its coefficient is
+standard, and otherwise drops strictly when reduced to the smallest
+monomial in its fiber. Hence the associated graded complex is the
+corresponding direct sum of fine degrees for \(S/J_\prec\).
+The filtration is finite. Vanishing of homology in degree \(p\) on
+all these levels implies vanishing on the original complex, by removing
+the highest level of a cycle with a lifted boundary and iterating.
+This proves the comparison of shifts and of regularities.
+Positive homological degrees subtract at least one from the total
+degree, and zeroth homology occurs only in degree zero.
+
+Finally \(e\ge c+1\). Triangulate using all points of \(A\), for instance
+by lifting to a paraboloid and making a sufficiently small generic
+perturbation of the heights. Strict supporting planes at the lifted
+points persist, and genericity makes lower cells simplicial.
+The full-dimensional simplices are connected across facets, as seen
+by joining generic interior points by a segment avoiding the skeleton
+of codimension two. In a spanning-tree traversal the first simplex
+uses \(d+1\) points and each subsequent simplex adds at most one.
+There are at least \(c+1\) simplices, each of integral positive volume.
+\end{proof}
+
+The common monomial can require quadratic degree even on a curve.
+For prime \(e\) take \(A=\{0,1,\ldots,e\}\), indexing variables from
+zero. For any \(1\le i<e\), order all variables except \(x_0,x_i,x_e\)
+first in lexicographic order and put \(x_i\) next. Then
+\(x_i^e-x_0^{e-i}x_e^i\) has initial term \(x_i^e\).
+No smaller positive power \(x_i^k\) is an initial term. Any smaller
+monomial in the same fiber would use only \(x_0,x_i,x_e\), forcing
+\(e\mid i(k-u_i)\) for its exponent \(u_i<k<e\).
+Thus \(x_i^e\) is a minimal generator and appears in the first Tor
+of this initial quotient. A common bound must have total degree at
+least \(e(e-1)\).
+
+\subsection{Counting active coordinates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:active}]
+Induct on the number of points. An affinely independent configuration
+has no active coordinates. Otherwise choose a vertex \(a\) of the
+convex hull that is active. Such a vertex exists because the vertices
+affinely span \(A\). If they are independent then any additional point
+has a barycentric expression activating at least one of them, and
+if dependent they already have a relation.
+
+Put \(A_0=A\setminus\{a\}\). Activity ensures that \(A_0\) still
+affinely spans the same space. Write \(e_0\) for its volume in its own
+lattice \(L_0\), and \(k=[L:L_0]\). The old hull has volume \(ke_0\)
+in \(L\), so \(e>ke_0\) since \(a\) is a vertex.
+For each inactive \(j\) of \(A_0\) there is a unique affine function
+\(t_j\) equal to one at that point and zero at every other old point.
+The opposite face \(t_j=0\) is a facet, and \(k t_j(a)\) is integral
+because the linear part of \(t_j\) takes integral values on \(L_0\).
+Precisely the old inactive points with \(t_j(a)\ne0\) become active,
+as follows by applying \(t_j\) to a relation expressing \(a\) in
+old points. Put
+\[
+ P=\sum_j (k t_j(a))^+,\qquad N=\sum_j (-k t_j(a))^+,\qquad
+ H=\max\{P,k+N\},
+\]
+where the sums run over old inactive points. Then
+\[
+ m(A)-m(A_0)\le 1+P+N\le 2H.
+\]
+Coning a facet \(t_j=0\) to \(a\) gives volume
+\(ke_0|t_j(a)|\) by the ratio of heights.
+The cones on the negative side are outside the old hull and have
+disjoint interiors, giving \(e\ge(k+N)e_0\).
+Those on the positive side also have pairwise disjoint interiors
+inside the new hull, giving \(e\ge P e_0\).
+In fact, along a generic ray from \(a\) meeting the old hull,
+the two types of facets contain respectively the first and last
+boundary intersections. Thus \(e\ge H e_0\).
+
+If \(e_0=1\), the old configuration is affinely independent by the
+triangulation count, so \(m(A)\le2H\le2e\).
+If \(e_0\ge2\) and \(H\ge2\), then
+\(e-e_0\ge(H-1)e_0\ge H\). For \(H=1\) we still have
+\(e-e_0\ge1\) by strict enlargement and integrality.
+In each of these latter cases induction gives \(m(A)\le2e\).
+
+For sharpness take \(A=\{0,1\}\times\{0,f_1,\ldots,f_{e-1}\}\)
+with \(f_i\) the standard basis in \(\Z^{e-1}\).
+Every point occurs in a rectangle relation, the difference lattice
+is full, and the normalized volume is \(e!/(e-1)!=e\).
+\end{proof}
+
+\begin{corollary}
+For \(c>0\) the projective dimensions over \(S\) of \(S/J_\prec\)
+and \(R_A\) are at most \(2e\), and that of \(R_A\) is at most
+\(2e-1\).
+\end{corollary}
+\begin{proof}
+Minimal initial generators involve only active coordinates by the
+coprimality argument above, and the toric ideal itself is extended
+from the same variables by canceling common factors in binomials.
+Polynomial extension preserves the minimal resolution by flatness.
+Over the active variables the Koszul complex has length \(m(A)\).
+Its top homology for the toric ring vanishes since the latter is
+a domain and each variable is nonzero there.
+\end{proof}
+
+\section{Unbounded overlap in a single Ap\'ery class}\label{sec:nitsche}
+
+We give a family of monomial curves for which the overlap bound in
+\cite[Conjecture~2.10]{Nit} fails by an arbitrarily large amount.
+The two elements witnessing the failure have a third Ap\'ery element
+strictly between them.  This distinction matters because the proof of
+the regularity bound for curves uses only adjacent pairs.
+
+We use the published numbering in \cite{Nit}.  The conjecture also
+appears as Conjecture~2.10 in arXiv:1110.0423v2.
+In this section fix a positive integer \(r\) and let \(B\subseteq\N^2\) be generated by points of
+coordinate sum \(r\), including \(e_1=(r,0)\) and \(e_2=(0,r)\).
+Write \(A_0=\N e_1+\N e_2\) and set
+\[
+ B_{A_0}=\{w\in B : w-a\notin B\ \text{for every }a\in A_0\setminus\{0\}\}.
+\]
+Put \(w\sim w'\) if \(w-w'\in r\Z^2\), and write
+\(\deg w=(w_1+w_2)/r\) for \(w\in\N^2\).  Within each congruence class, the elements
+of \(B_{A_0}\) are precisely the coordinatewise minimal elements of \(B\).
+
+For \(0\ne x\in B\), let \(\Lambda_x\) be the set of ordered
+factorizations of \(x\) into the given generators.  These are the
+full-length sequences of \cite[Definition~2.2 and Remark~2.3]{Nit}.
+Every such sequence ends at zero, and each remainder of an ordered
+factorization belongs to \(B\).  Write \(x(\lambda,i)\) for the
+remainder after removing the first \(i\) terms of \(\lambda\).
+Following \cite[Definitions~2.7 and~2.9]{Nit}, put
+\begin{align*}
+ \Delta(\lambda,\nu)
+   &=\{(i,j) : 0\le i\le\deg x,\ 0\le j\le\deg y,\
+                      x(\lambda,i)\sim y(\nu,j)\},\\
+ \delta(x,y)
+   &=\min_{\lambda\in\Lambda_x,\ \nu\in\Lambda_y}
+                   \bigl(\lvert\Delta(\lambda,\nu)\rvert-2\bigr),\\
+ h(x,y)&=(\min(x_1,y_1),\min(x_2,y_2)).
+\end{align*}
+For nonzero \(x,y\in B_{A_0}\) with \(x\sim y\),
+\cite[Conjecture~2.10]{Nit} predicts
+\(\delta(x,y)\le\deg h(x,y)-1\).
+
+\begin{proposition}\label{prop:nitsche-overlap}
+For any integer \(k\ge2\), take
+\[
+ r=12k+1,\qquad a=(r-3,3),\qquad b=(2,r-2),\qquad
+ B=\langle e_1,e_2,a,b\rangle .
+\]
+Let \(n=6k\), \(m=3k+1\), \(x=na\) and \(y=mb\).
+Then \(x,y\) are nonzero congruent elements of \(B_{A_0}\) with
+\[
+ \deg h(x,y)=2,\qquad \delta(x,y)=k .
+\]
+\end{proposition}
+
+\begin{proof}
+The four generators are distinct and the entries of \(a,b\) have
+greatest common divisor one.  These are the homogeneous coordinates
+of the configuration \(\{0,2,r-3,r\}\) under
+\((p,q)\mapsto(p,rq-p)\).  The difference lattice is \(\Z\)
+since \(r\) is odd.  Thus the curve has degree \(r\) and codimension two.
+The equality \(3n+2m=2r\) gives
+\[
+ x-y=((n-2)r,-(m-2)r),\qquad h(x,y)=(2m,3n),
+\]
+which proves congruence and the stated degree.
+
+In any expression \(x=ua+vb+s e_1+t e_2\) with nonnegative integral
+coefficients, the second coordinate gives \(u\le n\) and \(v\le1\)
+since \(3n<2(r-2)\).  We also have
+\[
+ 3(n-u)+2v\equiv0\pmod r,\qquad 0\le 3(n-u)+2v<2r.
+\]
+If \(v=1\), the middle expression is positive and congruent to \(2\)
+modulo \(3\), so it cannot equal \(r\equiv1\pmod 3\).
+Thus \(v=0\) and \(u=n\) since \(\gcd(3,r)=1\) and \(n<r\).
+For \(y\), the first coordinate \(2m<r-3\) excludes \(a\).
+The coefficient \(v\) of \(b\) satisfies \(v\le m\) and
+\(2v\equiv2m\pmod r\), whence \(v=m\).
+In both cases the vertex coefficients vanish.  This proves
+membership in \(B_{A_0}\) and shows that each ordered factorization
+is unique.
+
+Writing \(u=n-i\) and \(v=m-j\) for the remaining numbers of terms,
+we identify \(\Delta\) for the unique pair of factorizations with
+the set of integer solutions of
+\[
+ 0\le u\le n,\qquad 0\le v\le m,\qquad 3u+2v\equiv0\pmod r .
+\]
+The two corners give the values \(0\) and \(2r\), each exactly once.
+The remaining solutions have \(3u+2v=r\).  Since \(v\equiv2\pmod 3\),
+the complete list is
+\[
+ (u,v)=(4k-1-2j,2+3j),\qquad 0\le j\le k-1 .
+\]
+All \(k\) points lie in the open rectangle.  Removing the two corners
+therefore gives \(\delta(x,y)=k\).
+\end{proof}
+
+Since the ordered factorizations are unique, this family also
+disproves the bound for every pair of factorizations proposed
+immediately after the conjecture and revisited in
+\cite[Remark~4.11]{Nit}.  The interior solutions are strictly
+increasing in one index and strictly decreasing in the other.
+Thus the crossless case of \cite[Proposition~2.24]{Nit} does
+not apply.
+
+\begin{proposition}\label{prop:nitsche-middle}
+The class of \(x\) in \(B_{A_0}\) consists of \(x,z,y\), where
+\(z=(2k+1)a+2b\).  After subtracting \(h=h(x,y)\) and dividing
+by \(r\), their respective exponent vectors are
+\[
+ (6k-2,0),\qquad (2k,1),\qquad (0,3k-1).
+\]
+\end{proposition}
+
+\begin{proof}
+Every minimal element of the class is of the form \(ua+vb\).
+If \(u\ge n\) or \(v\ge m\), it dominates \(x\) or \(y\),
+respectively, and hence must equal that endpoint.
+In the remaining range \(0\le u<n,\ 0\le v<m\), congruence requires
+\[
+ 3u-2v\equiv3n\pmod r,\qquad -2m<3u-2v<3n .
+\]
+The endpoints of the interval are congruent and its length is \(2r\).
+Consequently \(3u-2v=3n-r=6k-1\), whose solutions in the indicated
+range are
+\[
+ (u,v)=(2k+1+2j,2+3j),\qquad 0\le j\le k-1 .
+\]
+Since \(2a+3b=2e_1+3e_2\), the corresponding elements are
+\(z+j(2e_1+3e_2)\).  Only \(z\) can be minimal among them.
+Direct subtraction gives the three displayed exponent vectors.
+They are pairwise incomparable, and every element of the class
+dominates a minimal one by descent in degree.  Thus all three
+candidates are minimal.
+\end{proof}
+
+In particular \(x,y\) are nonadjacent in the sense of
+\cite[Definition~4.3]{Nit}.  The bound for adjacent pairs in
+\cite[Proposition~4.9]{Nit} still applies, as does the monomial
+curve theorem deduced from it and Proposition~4.6 in
+\cite[Theorem~4.10]{Nit}.
+
+The monomial ideal assigned to this class in \cite[Section~2]{Nit} is
+\[
+ (U^{6k-2},\,U^{2k}V,\,V^{3k-1}).
+\]
+If \(f_x,f_z,f_y\) denote the corresponding free generators, then
+\begin{align*}
+ V^{3k-1}f_x-U^{6k-2}f_y
+ &=V^{3k-2}(Vf_x-U^{4k-2}f_z)\\
+ &\quad+U^{4k-2}(V^{3k-2}f_z-U^{2k}f_y).
+\end{align*}
+Both coefficients on the right belong to \((U,V)\), so the endpoint
+relation is nonminimal.  The unbounded overlap in
+Proposition~\ref{prop:nitsche-overlap} therefore gives no violation
+of the Eisenbud--Goto bound.
+
+\paragraph{AI disclosure and formal verification.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI's Codex, using GPT models, developed the arguments, drafted
+the paper, implemented the Lean proofs and performed internal checks.
+The accompanying files use Lean~4.33.1 and Mathlib.
+The file \texttt{D1Box.lean} proves the maximal determinant basis estimate,
+the existence of the common real coordinate bound in
+Lemma~\ref{lem:box} and its application to sums of at most \(c\)
+vectors with coefficients of absolute value at most one.
+The file \texttt{T3.lean} formalizes the exchange argument excluding
+collisions of subwords in Section~\ref{sec:triangles}, under explicit
+hypotheses on the semigroup, the congruence classes and the coordinates.
+These are partial verifications. The complete counting and homological
+arguments, the passage from lattice configurations to these hypotheses,
+the circuit and volume arguments, and the counterexamples are proved
+in the text.
+
+\begin{thebibliography}{99}
+\bibitem{CH}
+G.~Caviglia and K.~Hilmer,
+\emph{Bounds for regularity of toric varieties in terms of multiplicity},
+\href{https://arxiv.org/abs/2610.03368v1}{arXiv:2610.03368v1} (2026).
+
+\bibitem{Short}
+I.~Garc\'ia-Marco, P.~Gimenez, and M.~Gonz\'alez-S\'anchez,
+\emph{Computational aspects of the short resolution},
+\href{https://arxiv.org/abs/2504.12019}{arXiv:2504.12019} (2025).
+
+\bibitem{GGMone}
+I.~Garc\'ia-Marco, P.~Gimenez and M.~Gonz\'alez-S\'anchez,
+\emph{Castelnuovo--Mumford regularity of toric varieties with at most one
+singular point}, first version,
+\href{https://arxiv.org/abs/2603.18162v1}{arXiv:2603.18162v1} (2026).
+
+\bibitem{surface-GMGS}
+I. Garc\'ia-Marco, P. Gimenez, and M. Gonz\'alez-S\'anchez,
+\emph{Castelnuovo--Mumford regularity of toric varieties with at most one singular point},
+Mediterr. J. Math. \textbf{23} (2026), article 210.
+\href{https://arxiv.org/abs/2603.18162v2}{arXiv:2603.18162v2}.
+\href{https://doi.org/10.1007/s00009-026-03207-y}{doi:10.1007/s00009-026-03207-y}.
+
+\bibitem{surface-GS-thesis}
+M. Gonz\'alez-S\'anchez,
+\emph{Syzygies, regularity, and their interplay with additive combinatorics},
+Ph.D. thesis, Universidad de Valladolid, 2025.
+\href{https://uvadoc.uva.es/handle/10324/81884}{UVaDOC record 10324/81884}.
+
+\bibitem{GranvilleShakanWalker2021}
+A.~Granville, G.~Shakan, and A.~Walker,
+\emph{Effective results on the size and structure of sumsets},
+\href{https://arxiv.org/abs/2105.09181v2}{arXiv:2105.09181v2}, 2023.
+
+\bibitem{GranvilleSmithWalker2024}
+A.~Granville, J.~Smith, and A.~Walker,
+\emph{Improved stability for the size and structure of sumsets},
+\href{https://arxiv.org/abs/2406.03275v1}{arXiv:2406.03275v1}, 2024.
+
+\bibitem{HellusHoaStueckrad2009}
+M.~Hellus, L.~T. Hoa, and J.~St\"uckrad,
+\emph{Gr\"obner bases of simplicial toric ideals},
+Nagoya Math.~J. \textbf{196} (2009), 67--85.
+\href{https://doi.org/10.1017/S002776300000979X}{doi:10.1017/S002776300000979X}.
+
+\bibitem{HoaStueckrad2003}
+L.~T. Hoa and J.~St\"uckrad,
+\emph{Castelnuovo--Mumford regularity of simplicial toric rings},
+J.~Algebra \textbf{259} (2003), 127--146.
+\href{https://doi.org/10.1016/S0021-8693(02)00541-0}{doi:10.1016/S0021-8693(02)00541-0}.
+
+\bibitem{Nit}
+M.~J.~Nitsche,
+\emph{A combinatorial proof of the Eisenbud--Goto conjecture for monomial
+curves and some simplicial semigroup rings},
+J. Algebra \textbf{397} (2014), 47--67.
+\href{https://doi.org/10.1016/j.jalgebra.2013.08.026}{doi:10.1016/j.jalgebra.2013.08.026}.
+
+\bibitem{Stu}
+B.~Sturmfels,
+\emph{Equations defining toric varieties},
+\href{https://arxiv.org/abs/alg-geom/9610018}{arXiv:alg-geom/9610018}
+(1996).
+\end{thebibliography}
+\end{document}
